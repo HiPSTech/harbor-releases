@@ -5,18 +5,18 @@ Origin: Harbor
 Label: Harbor
 Suite: stable
 Codename: stable
-Date: Sat, 26 Dec 2026 18:02:49 UTC
+Date: Sat, 26 Dec 2026 20:25:28 UTC
 Architectures: arm64
 Components: main
 Acquire-By-Hash: yes
 Description: Harbor desktop for Raspberry Pi
 SHA256:
- ac2f1192e6c10b7a0033df4dcb14cf439594cf1201032d0498e0abf068ced46c 3993 main/binary-arm64/Packages
- a7b817f06b6c707b5553191d8d11901bc3506108e393e5eac91f1ac007aa0cc7 1150 main/binary-arm64/Packages.gz
+ 88412e16e084ced4e703eb26d1a8ba55570adcd3eae75126d5b169f55d1e15ad 5807 main/binary-arm64/Packages
+ 1de81784bdead8a1c391a38acd6116f3b9f44f07280e90d95314fa44e593e9f4 1588 main/binary-arm64/Packages.gz
 -----BEGIN PGP SIGNATURE-----
 
-iHUEARYKAB0WIQR3qg5F9X/cn13/nodzfkFu5mP4oAUCazABSQAKCRBzfkFu5mP4
-oP9wAP0TmX4sky4ji0ch1RrpeDFYMRFCv8THxvWOo4C0yCI8CAD/cvryAy/Cd+ZD
-Iy3iHcvK7q20gs152YOnr5nMIl1p6Qs=
-=LeaG
+iHUEARYKAB0WIQR3qg5F9X/cn13/nodzfkFu5mP4oAUCazAiuAAKCRBzfkFu5mP4
+oJt1AP9RKGkudWl+vTaHhsScKVgU6GDJqwcC13l4Nd3OQKqKQwEAzue1xEH5WPl4
+T3so6PmwYS8JLzlXTYryrq9zW1VAOAc=
+=6gDV
 -----END PGP SIGNATURE-----

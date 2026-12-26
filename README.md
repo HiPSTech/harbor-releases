@@ -15,6 +15,8 @@ curl -fsSL https://raw.githubusercontent.com/HiPSTech/harbor-releases/main/insta
 
 It asks for your password because it installs software for the whole Pi. Then restart.
 
+[Rastion](source/), a private chat between two Raspberry Pis, is installed along with it. To remove only Rastion: `sudo apt remove rastion`
+
 ## Updates
 
 Harbor looks here every 30 minutes while the Pi is on. New versions show up in System Settings, General, Software Update.
