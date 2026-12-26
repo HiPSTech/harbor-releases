@@ -4,7 +4,7 @@
 # To remove Harbor later:  sudo apt remove harbor-desktop
 set -e
 URL="${HARBOR_URL:-https://raw.githubusercontent.com/HiPSTech/harbor-releases/main}"
-FILE="harbor-desktop_1.8_arm64.deb"; SUM="465c11529db4e71badda5097dfab61ac867d4eea69a158c5fe6d6c7c1af04df3"
+FILE="harbor-desktop_1.9_arm64.deb"; SUM="e55f1691efb59286ec4fa63d7d9d79d9ba8d6adf686725c0a473532ceab5cfc7"
 CHAT="rastion_1.1.0_arm64.deb"; CHATSUM="e74667f47047c0987bc5ca942510b28d682136c76845eb2e7cffc69f5fa57b09"
 say() { printf '%s\n' "$*"; }
 stop() { say "$*" >&2; exit 1; }
@@ -26,7 +26,7 @@ chat() {
   HOMEDIR=$(getent passwd "${SUDO_USER:-root}" | cut -d: -f6); [ ! -e "$HOMEDIR/.local/bin/rastion" ] || { say "Rastion is already here, so it stays as it is."; return 0; }
   fetch "$CHAT" && echo "$CHATSUM  $D/$CHAT" | sha256sum -c --quiet - >/dev/null 2>&1 && DEBIAN_FRONTEND=noninteractive apt-get -o DPkg::Lock::Timeout=300 -y -q install "$D/$CHAT" >"$D/log" 2>&1 && say "Rastion is installed too." || say "Rastion couldn't be added this time. Harbor itself is fine."
 }
-say "1 of 3  Downloading Harbor 1.8..."
+say "1 of 3  Downloading Harbor 1.9..."
 fetch "$FILE" || stop "The download didn't work. Check the internet and try again."
 echo "$SUM  $D/$FILE" | sha256sum -c --quiet - >/dev/null 2>&1 || stop "The download doesn't match what it should be, so it was thrown away. Try again."
 say "2 of 3  Getting the list of parts it needs..."
@@ -34,5 +34,5 @@ apt-get -q update >/dev/null || stop "The Pi couldn't load its list of software.
 say "3 of 3  Installing. This takes a few minutes. Don't unplug the Pi."
 DEBIAN_FRONTEND=noninteractive apt-get -o DPkg::Lock::Timeout=300 -y -q install "$D/$FILE" >"$D/log" 2>&1 || { tail -15 "$D/log"; stop "Harbor couldn't be installed."; }
 chat
-say ""; say "Harbor 1.8 is installed. Restart the Pi to see it:  sudo reboot"
+say ""; say "Harbor 1.9 is installed. Restart the Pi to see it:  sudo reboot"
 say "From now on your password is needed to log in. New versions show up in System Settings, General, Software Update."
