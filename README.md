@@ -1,11 +1,18 @@
 # Harbor
 
-A Mac-style desktop for the Raspberry Pi: glass dock and menu bar, Files, Search, Mission Control, System Settings and Harbor Drop.
-This is a hobby project. It isn't made by or connected to Apple or Raspberry Pi.
+Harbor is a desktop for the Raspberry Pi 5 that looks and works a lot like a Mac: a glass dock and menu bar, windows with round corners, Search, Mission Control and its own apps. It runs on top of Raspberry Pi OS, so the Pi's own programs keep working.
 
-**You need** a Raspberry Pi 5 (or a Pi 4 with 4 GB or more, not tested) with the 64-bit Raspberry Pi OS 13 "trixie" and its desktop.
+This is a hobby project. It isn't made by, connected to or approved by Apple, Raspberry Pi or Anthropic.
 
-## Install
+## What you need
+
+- A Raspberry Pi 5. A Pi 4 with 4 GB or more might work, but nobody has tested it.
+- The 64-bit Raspberry Pi OS 13 "trixie" with its desktop.
+- About 600 MB of free space.
+
+## Get Harbor
+
+### On a Pi you already use
 
 Open Terminal on the Pi, paste this line, and press Return:
 
@@ -13,14 +20,54 @@ Open Terminal on the Pi, paste this line, and press Return:
 curl -fsSL https://raw.githubusercontent.com/HiPSTech/harbor-releases/main/install.sh -o harbor.sh && sudo sh harbor.sh
 ```
 
-It asks for your password because it installs software for the whole Pi. Then restart.
+Then restart. Your files and apps stay. Two things to know:
 
-[Rastion](source/), a private chat between two Raspberry Pis, is installed along with it. To remove only Rastion: `sudo apt remove rastion`
+- After this, the Pi asks for your password when it starts, if every account on it has one.
+- [Rastion](source/), a private chat between two Raspberry Pis, is installed too. To remove only Rastion: `sudo apt remove rastion`
 
-## Updates
+**Already have Harbor?** Open System Settings, General, Software Update. The line above works too.
 
-Harbor looks here every 30 minutes while the Pi is on. New versions show up in System Settings, General, Software Update.
-Every version is signed, and your Pi refuses anything without that signature.
+### On a new card: Harbor OS (coming with 2.0)
+
+Harbor OS will be Raspberry Pi OS with Harbor already in it, ready to put on an SD card. **It can't be downloaded yet.** Putting it on a card erases that card, so save your files somewhere else first.
+
+## What's in it
+
+- **Desktop:** dock, menu bar, Control Center, notifications, Search, Mission Control, more than one desktop, window tiling, light and dark mode.
+- **Files:** tabs, and Quick Look for pictures, text, video, sound and PDFs.
+- **Notes, Calendar, Photos and Music:** notes are plain text files in Documents/Notes. Photos and Music show what's in your Pictures and Music folders. There is no syncing with iCloud or other accounts.
+- **Harbor Drop:** send photos, files and text between a phone and the Pi. The phone can also be a trackpad and keyboard.
+- **Screen Mirroring:** show an iPhone, iPad or Mac on the Pi's screen.
+- **iPhone notifications:** they show up on the Pi over Bluetooth.
+- **Ask Claude:** answers questions, and can do things on the Pi if you let it.
+- **System Settings** for all of it.
+
+Harbor Drop, Screen Mirroring, iPhone notifications and Claude are off until you set them up.
+
+New in 2.0 and not yet proven on many real devices: iPhone notifications, the phone trackpad, mirroring a Mac, and Claude.
+
+## What leaves your Pi
+
+Harbor has no account, no ads and no tracking.
+
+**These stay at home**
+
+- Your notes, calendar, photos and music stay on the Pi, unless you ask Claude about them.
+- Harbor Drop and Screen Mirroring use your home network. Harbor Drop isn't encrypted, so only use it on a network you trust.
+- iPhone notifications come over Bluetooth and aren't saved to a file.
+
+**These use the internet**
+
+- **Updates:** Harbor asks GitHub for a new version every 30 minutes while the Pi is on. GitHub sees your internet address, as with any website. Every version is signed, and the updater refuses one without the right signature.
+- **Claude, only if you add a key:** it uses your own Anthropic API key. That's separate from a Claude subscription, and Anthropic charges you for what you use. Your messages go to Anthropic. So does what Claude looks at to help you: files it reads, what commands print, and pictures of your screen. Your account name, the Pi's model and the date go along too.
+- **Search:** picking the web row opens DuckDuckGo in your browser.
+- **Rastion:** when you use it, it connects the two Pis over the internet, encrypted.
+
+### More about Claude
+
+You choose what it may do: ask before each change (how it starts), do things by itself, or only answer questions. "By itself" means it can run any command your account can run, and it can make mistakes. Keep a copy of files that matter.
+
+The key is saved in a file only your account can read. Harbor stops at a monthly limit you set, $10 at first. That's Harbor's own estimate; your real bill is on Anthropic's website. System Settings, Claude has a list of what Claude did.
 
 ## Go back to the normal desktop
 
@@ -28,9 +75,25 @@ Every version is signed, and your Pi refuses anything without that signature.
 sudo apt remove harbor-desktop
 ```
 
-Then restart. Your files and apps stay.
+Then restart. Your files stay, and the Pi's own desktop comes back. The Pi still asks for a password when it starts. You can change that in the Pi's own settings.
 
-## Licenses
+## Remove everything
 
-The window program is a changed version of [labwc](https://github.com/labwc/labwc) (GPL-2.0) and uses a changed [SceneFX](https://github.com/wlrfx/scenefx) (MIT).
-The full source for each version is in the `source` folder. Photo credits are in `/usr/share/doc/harbor-desktop/photo-credits.txt`.
+Removing Harbor leaves your calendar, photo albums, Claude chats and Claude key in your home folder, in case you come back. To delete those too, first remove Harbor as above, then run this. **It can't be undone:**
+
+```
+rm -rf ~/.config/harbor ~/.local/share/harbor ~/.cache/harbor
+```
+
+Notes, photos and music are normal files in your own folders, so they stay. If you added a Claude key, also delete it on Anthropic's website.
+
+## Credits and licenses
+
+- The window program is a changed [labwc](https://github.com/labwc/labwc) (GPL-2.0) with a changed [SceneFX](https://github.com/wlrfx/scenefx) (MIT).
+- Screen Mirroring uses a changed [UxPlay](https://github.com/FDH2/UxPlay) (GPL-3.0).
+- It's built on [Raspberry Pi OS](https://www.raspberrypi.com/software/) and installs the Inter font, Papirus icons and Bibata cursors with it.
+- The wallpapers are by photographers on Unsplash. Their names are in `/usr/share/doc/harbor-desktop/photo-credits.txt`.
+
+The source is in the [source](source/) folder.
+
+Mac, iPhone, iPad and iCloud are trademarks of Apple Inc. Raspberry Pi is a trademark of Raspberry Pi Ltd. Claude is made by Anthropic.
