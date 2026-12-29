@@ -4,7 +4,7 @@
 # To remove Harbor later:  sudo apt remove harbor-desktop
 set -e
 URL="${HARBOR_URL:-https://raw.githubusercontent.com/HiPSTech/harbor-releases/main}"
-FILE="harbor-desktop_2.0_arm64.deb"; SUM="2d9f1733be654a6d08e7c6484bfe765a7cff974200c0b60dab03c9867797fa34"
+FILE="harbor-desktop_2.2_arm64.deb"; SUM="08ef4ffe6839a6e1f96b79309588ac7834434e28e99c67d3ae22df7e31bd44ea"
 CHAT="rastion_1.1.0_arm64.deb"; CHATSUM="e74667f47047c0987bc5ca942510b28d682136c76845eb2e7cffc69f5fa57b09"
 say() { printf '%s\n' "$*"; }
 stop() { say "$*" >&2; exit 1; }
@@ -26,7 +26,7 @@ chat() {
   HOMEDIR=$(getent passwd "${SUDO_USER:-root}" | cut -d: -f6); [ ! -e "$HOMEDIR/.local/bin/rastion" ] || { say "Rastion is already here, so it stays as it is."; return 0; }
   fetch "$CHAT" && echo "$CHATSUM  $D/$CHAT" | sha256sum -c --quiet - >/dev/null 2>&1 && DEBIAN_FRONTEND=noninteractive apt-get -o DPkg::Lock::Timeout=300 -y -q install "$D/$CHAT" >"$D/log" 2>&1 && say "Rastion is installed too." || say "Rastion couldn't be added this time. Harbor itself is fine."
 }
-say "1 of 3  Downloading Harbor 2.0..."
+say "1 of 3  Downloading Harbor 2.2..."
 fetch "$FILE" || stop "The download didn't work. Check the internet and try again."
 echo "$SUM  $D/$FILE" | sha256sum -c --quiet - >/dev/null 2>&1 || stop "The download doesn't match what it should be, so it was thrown away. Try again."
 # An installation that was cut off before (power, Ctrl+C) is finished first, otherwise apt refuses
@@ -37,7 +37,7 @@ apt-get check >/dev/null 2>&1 || DEBIAN_FRONTEND=noninteractive apt-get -o DPkg:
 say "3 of 3  Downloading about 41 MB more and installing. On slow internet this can take 15 minutes. Don't unplug the Pi."
 DEBIAN_FRONTEND=noninteractive apt-get -o DPkg::Lock::Timeout=300 -y -q install --no-install-recommends "$D/$FILE" >"$D/log" 2>&1 || { tail -15 "$D/log"; stop "Harbor couldn't be installed."; }
 chat
-say ""; say "Harbor 2.0 is installed. Restart the Pi to see it:  sudo reboot"
+say ""; say "Harbor 2.2 is installed. Restart the Pi to see it:  sudo reboot"
 if grep -Eq '^[[:space:]]*autologin-user[[:space:]]*=[[:space:]]*[^[:space:]]' /etc/lightdm/lightdm.conf 2>/dev/null; then
   say "The Pi still logs in by itself, because an account has no password yet."
 else

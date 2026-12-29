@@ -36,6 +36,7 @@ Harbor OS will be Raspberry Pi OS with Harbor already in it, ready to put on an 
 - **Desktop:** dock, menu bar, Control Center, notifications, Search, Mission Control, more than one desktop, window tiling, light and dark mode.
 - **Files:** tabs, and Quick Look for pictures, text, video, sound and PDFs.
 - **Notes, Calendar, Photos and Music:** notes are plain text files in Documents/Notes. Photos and Music show what's in your Pictures and Music folders. There is no syncing with iCloud or other accounts.
+- **Weather and widgets:** the next hours and ten days for your cities, and widgets on the desktop. You type in your city; Harbor never looks up where you are.
 - **Harbor Drop:** send photos, files and text between a phone and the Pi. The phone can also be a trackpad and keyboard.
 - **Screen Mirroring:** show an iPhone, iPad or Mac on the Pi's screen.
 - **iPhone notifications:** they show up on the Pi over Bluetooth.
@@ -44,7 +45,9 @@ Harbor OS will be Raspberry Pi OS with Harbor already in it, ready to put on an 
 
 Harbor Drop, Screen Mirroring, iPhone notifications and Claude are off until you set them up.
 
-New in 2.0 and not yet proven on many real devices: iPhone notifications, the phone trackpad, mirroring a Mac, and Claude.
+Not yet proven on many real devices: iPhone notifications, the phone trackpad, mirroring a Mac, and Claude. New in 2.2, tested on a copy of Raspberry Pi OS but not yet on a real Pi: the speed changes, Weather, widgets, and keeping Claude and Chrome ready. If something goes wrong, System Settings can put the last version back.
+
+**Claude and Chrome open faster** because a fresh one waits in the background if you used it lately and there's enough free memory. You can turn that off in System Settings, Performance.
 
 ## What leaves your Pi
 
@@ -60,6 +63,7 @@ Harbor has no account, no ads and no tracking.
 
 - **Updates:** Harbor asks GitHub for a new version every 30 minutes while the Pi is on. GitHub sees your internet address, as with any website. Every version is signed, and the updater refuses one without the right signature.
 - **Claude, only if you add a key:** it uses your own Anthropic API key. That's separate from a Claude subscription, and Anthropic charges you for what you use. Your messages go to Anthropic. So does what Claude looks at to help you: files it reads, what commands print, and pictures of your screen. Your account name, the Pi's model and the date go along too.
+- **Weather, only if you add a city:** Harbor asks [Open-Meteo](https://open-meteo.com) for the forecast of that city. Open-Meteo sees the city's position and your internet address. Weather data by Open-Meteo.com, CC BY 4.0.
 - **Search:** picking the web row opens DuckDuckGo in your browser.
 - **Rastion:** when you use it, it connects the two Pis over the internet, encrypted.
 
