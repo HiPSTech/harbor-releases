@@ -2,11 +2,11 @@ Origin: Harbor
 Label: Harbor
 Suite: stable
 Codename: stable
-Date: Sun, 27 Dec 2026 05:08:09 UTC
+Date: Tue, 29 Dec 2026 00:20:53 UTC
 Architectures: arm64
 Components: main
 Acquire-By-Hash: yes
 Description: Harbor desktop for Raspberry Pi
 SHA256:
- c0a6cae34e8c50864fea78bf4d4d333a8145a41f8351ab4e84130e6365049afd 9439 main/binary-arm64/Packages
- 0dbb2a9dde156a61935e3e40681ffcdf6f2ebce9949873f5bdcde6e742ec700f 2357 main/binary-arm64/Packages.gz
+ 410461c4d03bd77ebc69b9015fdf2ab585a0fda8e5d14c979393ade1d62f3f88 11447 main/binary-arm64/Packages
+ d77b4927c6f05d32af8d7890844e3e62ae25f0ff5affd54abed2a9ced5b34969 2700 main/binary-arm64/Packages.gz
